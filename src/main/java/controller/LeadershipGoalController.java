@@ -47,6 +47,7 @@ public class LeadershipGoalController {
          GoalRelatedTaskDTO goalToDTO=taskService.convertoToTaskDTO(todaysTask);
          return ResponseEntity.ok(goalToDTO);
      } catch (Exception e) {
+    	 e.printStackTrace();
          return ResponseEntity.internalServerError().build();
      }
  }
@@ -60,6 +61,7 @@ public class LeadershipGoalController {
          List<LeadershipGoalDTO> goals = goalService.getActiveGoals(userId);
          return ResponseEntity.ok(goals);
      } catch (Exception e) {
+    	 e.printStackTrace();
          return ResponseEntity.internalServerError().build();
      }
  }
@@ -81,6 +83,7 @@ public class LeadershipGoalController {
          return ResponseEntity.ok().build();
          
      } catch (Exception e) {
+    	 e.printStackTrace();
          return ResponseEntity.internalServerError().build();
      }
  }

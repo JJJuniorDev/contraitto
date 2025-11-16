@@ -125,7 +125,7 @@ public class LeadershipTaskService {
 			dto.setRelatedSkill(todaysTask.getRelatedSkill().name());
 			dto.setPoints(todaysTask.getPoints());
 			dto.setCreatedAt(todaysTask.getCreatedAt());
-			return null;
+			return dto;
 		}
 	
 	public GoalRelatedTask convertToEntity(GoalRelatedTaskDTO dto) {

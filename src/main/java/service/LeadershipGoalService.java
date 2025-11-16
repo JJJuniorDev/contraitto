@@ -152,7 +152,10 @@ public class LeadershipGoalService {
         dto.setProgressNotes(goal.getProgressNotes());
         dto.setCreatedAt(goal.getCreatedAt());
         dto.setUpdatedAt(goal.getUpdatedAt());
-        dto.setLeadershipPath(goal.getLeadershipPath().name());
+        if (goal.getLeadershipPath() != null) {
+        	dto.setLeadershipPath(goal.getLeadershipPath().name());
+        }
+        
         dto.setCurrentDay(goal.getCurrentDay());
         dto.setJourneyStartDate(goal.getJourneyStartDate());
         return dto;
