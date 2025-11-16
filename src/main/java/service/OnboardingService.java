@@ -79,7 +79,7 @@ public class OnboardingService {
         mainGoal.setStartDate(LocalDate.now());
         mainGoal.setTargetDate(LocalDate.now().plusMonths(3));
         mainGoal.setCurrentProgress(0);
-        
+        mainGoal.setLeadershipPath(leadershipPath);
         goalRepository.save(mainGoal);
         // Crea improvement areas - SE il percorso esiste nel DB
         try { 
@@ -87,7 +87,7 @@ public class OnboardingService {
             LeadershipPathConfig pathConfig = pathConfigRepository.findById(leadershipPath)
                 .orElseThrow();
             
-        for (LeadershipSkill skill : pathConfig.getCoreSkills()) {
+      /*  for (LeadershipSkill skill : pathConfig.getCoreSkills()) {
             ImprovementArea area = new ImprovementArea();
             area.setUser(user);
             area.setTitle("Migliora " + skill.name());
@@ -98,7 +98,7 @@ public class OnboardingService {
             area.setIsActive(true);
             
             improvementAreaRepository.save(area);
-        }
+        }*/
         }
         catch (Exception e) {
            System.out.println(e);
@@ -112,9 +112,15 @@ public class OnboardingService {
     }
     
     public List<LeadershipPathDTO> getAvailablePaths() {
+    	 try {
         return pathConfigRepository.findAll().stream()
             .map(this::convertToDTO)
             .collect(Collectors.toList());
+    	 }
+    	 catch (Exception e) {
+    		 e.printStackTrace(); 
+    		return null;
+    	 }
     }
     
     private LeadershipPathDTO convertToDTO(LeadershipPathConfig config) {
@@ -122,8 +128,8 @@ public class OnboardingService {
         dto.setPath(config.getPath());
         dto.setDisplayName(config.getDisplayName());
         dto.setDescription(config.getDescription());
-        dto.setCoreSkills(config.getCoreSkills());
-        dto.setDailyQuestions(config.getDailyQuestions()); 
+     //   dto.setCoreSkills(config.getCoreSkills());
+      //  dto.setDailyQuestions(config.getDailyQuestions()); 
         
         return dto;
     }

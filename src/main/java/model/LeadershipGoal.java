@@ -6,6 +6,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import enums.GoalCategory;
 import enums.GoalStatus;
+import enums.LeadershipPath;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -48,7 +49,14 @@ public class LeadershipGoal {
     
     @UpdateTimestamp
     private LocalDateTime updatedAt;
-
+    
+    @Enumerated(EnumType.STRING)
+    private LeadershipPath leadershipPath;
+    
+    private Integer currentDay;
+    
+    private LocalDate journeyStartDate;
+    
 	public Long getId() {
 		return id;
 	}
@@ -151,6 +159,30 @@ public class LeadershipGoal {
 
 	public void setUpdatedAt(LocalDateTime updatedAt) {
 		this.updatedAt = updatedAt;
+	}
+
+	public LeadershipPath getLeadershipPath() {
+		return leadershipPath;
+	}
+
+	public void setLeadershipPath(LeadershipPath leadershipPath) {
+		this.leadershipPath = leadershipPath;
+	}
+
+	public Integer getCurrentDay() {
+		return currentDay;
+	}
+
+	public void setCurrentDay(Integer currentDay) {
+		this.currentDay = currentDay;
+	}
+
+	public LocalDate getJourneyStartDate() {
+		return journeyStartDate;
+	}
+
+	public void setJourneyStartDate(LocalDate journeyStartDate) {
+		this.journeyStartDate = journeyStartDate;
 	}
     
     

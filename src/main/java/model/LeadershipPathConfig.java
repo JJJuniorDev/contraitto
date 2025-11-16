@@ -20,10 +20,12 @@ public class LeadershipPathConfig {
     @Enumerated(EnumType.STRING)
     private LeadershipPath path;
     
+    @Column(name = "display_name")
     private String displayName;
+    
     private String description;
     
-    @ElementCollection
+ /*   @ElementCollection
     @CollectionTable(name = "path_daily_questions", schema = "leadership")
     @Column(name = "question", length = 500)
     private List<String> dailyQuestions;
@@ -32,7 +34,7 @@ public class LeadershipPathConfig {
     @CollectionTable(name = "path_skills", schema = "leadership")
     @Enumerated(EnumType.STRING)
     private List<LeadershipSkill> coreSkills;
-
+*/
 	public LeadershipPath getPath() {
 		return path;
 	}
@@ -59,23 +61,7 @@ public class LeadershipPathConfig {
 
 	
 
-	public List<String> getDailyQuestions() {
-		return dailyQuestions;
-	}
-
-	public void setDailyQuestions(List<String> dailyQuestions) {
-		this.dailyQuestions = dailyQuestions;
-	}
-
-	public List<LeadershipSkill> getCoreSkills() {
-		return coreSkills;
-	}
-
-	public void setCoreSkills(List<LeadershipSkill> coreSkills) {
-		this.coreSkills = coreSkills;
-	}
-    
-  
+	
     
     
 }

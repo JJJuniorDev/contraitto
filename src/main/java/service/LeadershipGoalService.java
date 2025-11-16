@@ -1,14 +1,19 @@
 package service;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import dto.GoalRelatedTaskDTO;
 import dto.LeadershipGoalDTO;
 import enums.GoalStatus;
+import enums.LeadershipPath;
 import jakarta.transaction.Transactional;
+import model.GoalRelatedTask;
 import model.LeadershipGoal;
 import model.User;
 import repository.LeadershipGoalRepository;
@@ -23,6 +28,9 @@ public class LeadershipGoalService {
     
     @Autowired
     private UserRepository userRepository;
+    
+    @Autowired
+    private PathRelatedTaskService taskService;
     
  // Ottieni tutti i goal attivi dell'utente
     public List<LeadershipGoalDTO> getActiveGoals(Long userId) {
@@ -98,8 +106,38 @@ public class LeadershipGoalService {
         goalRepository.delete(goal);
     }
     
+    public List<LeadershipGoalDTO> getActiveGoalsWithTasks(Long userId) {
+        List<LeadershipGoal> goals = goalRepository.findActiveGoalsByUserId(userId);
+        
+        return goals.stream()
+            .map(goal -> {
+                LeadershipGoalDTO dto = convertToDTO(goal);
+                // Carica le tasks per ogni goal
+                List<GoalRelatedTaskDTO> taskDTOs = taskService.getTasksForGoal(goal.getId());
+                dto.setTasks(taskDTOs);
+                return dto;
+            })
+            .collect(Collectors.toList());
+    }
+    
+    public void updateGoalProgress(Long goalId) {
+        LeadershipGoal goal = goalRepository.findById(goalId)
+            .orElseThrow(() -> new RuntimeException("Goal not found"));
+        
+        Integer newProgress = taskService.calculateGoalProgress(goalId);
+        goal.setCurrentProgress(newProgress);
+        
+        // Se progresso 100%, marca come completato
+        if (newProgress >= 100 && goal.getStatus() != GoalStatus.COMPLETATO) {
+            goal.setStatus(GoalStatus.COMPLETATO);
+            goal.setCompletedDate(LocalDate.now());
+        }
+        
+        goalRepository.save(goal); // SALVA L'AGGIORNAMENTO DEL PROGRESSO
+    }
+    
     // Metodi di conversione
-    private LeadershipGoalDTO convertToDTO(LeadershipGoal goal) {
+    public LeadershipGoalDTO convertToDTO(LeadershipGoal goal) {
         LeadershipGoalDTO dto = new LeadershipGoalDTO();
         dto.setId(goal.getId().toString());
         dto.setUserId(goal.getUser().getId().toString());
@@ -114,6 +152,9 @@ public class LeadershipGoalService {
         dto.setProgressNotes(goal.getProgressNotes());
         dto.setCreatedAt(goal.getCreatedAt());
         dto.setUpdatedAt(goal.getUpdatedAt());
+        dto.setLeadershipPath(goal.getLeadershipPath().name());
+        dto.setCurrentDay(goal.getCurrentDay());
+        dto.setJourneyStartDate(goal.getJourneyStartDate());
         return dto;
     }
     
@@ -141,11 +182,20 @@ public class LeadershipGoalService {
         goal.setCompletedDate(dto.getCompletedDate());
         goal.setCurrentProgress(dto.getCurrentProgress());
         goal.setProgressNotes(dto.getProgressNotes());
-        
+        if (dto.getLeadershipPath() != null) {
+            goal.setLeadershipPath(LeadershipPath.valueOf(dto.getLeadershipPath()));
+        }
+        goal.setCurrentDay(dto.getCurrentDay());
+        goal.setJourneyStartDate(dto.getJourneyStartDate());
         return goal;
     }
     
     public LeadershipGoal save(LeadershipGoal goal) {
         return goalRepository.save(goal);
     }
+
+	public Optional<LeadershipGoal> findById(Long goalId) {
+	Optional<LeadershipGoal> goal= goalRepository.findById(goalId);
+	return goal;
+	}
 }

@@ -2,6 +2,7 @@ package dto;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class LeadershipGoalDTO {
     private String id;
@@ -17,7 +18,10 @@ public class LeadershipGoalDTO {
     private String progressNotes;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-
+    private String leadershipPath;
+    private List<GoalRelatedTaskDTO> tasks;
+    private Integer currentDay;
+    private LocalDate journeyStartDate;
     // Costruttori
     public LeadershipGoalDTO() {}
 
@@ -80,4 +84,38 @@ public class LeadershipGoalDTO {
 
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+
+	public String getLeadershipPath() {
+		return leadershipPath;
+	}
+
+	public void setLeadershipPath(String leadershipPath) {
+		this.leadershipPath = leadershipPath;
+	}
+
+	public List<GoalRelatedTaskDTO> getTasks() {
+		return tasks;
+	}
+
+	public void setTasks(List<GoalRelatedTaskDTO> tasks) {
+		this.tasks = tasks;
+	}
+
+	public Integer getCurrentDay() {
+		return currentDay;
+	}
+
+	public void setCurrentDay(Integer currentDay) {
+		this.currentDay = currentDay;
+	}
+
+	public LocalDate getJourneyStartDate() {
+		return journeyStartDate;
+	}
+
+	public void setJourneyStartDate(LocalDate journeyStartDate) {
+		this.journeyStartDate = journeyStartDate;
+	}
+
+
 }
